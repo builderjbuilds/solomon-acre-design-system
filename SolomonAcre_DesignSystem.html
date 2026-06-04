@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solomon & Acre — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sa-stone: #232323;
+    --sa-cedar: #8A5A34;
+    --sa-ivory: #F1ECE3;
+    --sa-gold: #B08B57;
+    --sa-forest: #2F4035;
+    --sa-font-serif: 'Cinzel', serif;
+    --sa-font-editorial: 'Cormorant Garamond', serif;
+    --sa-font-body: 'Montserrat', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--sa-ivory);
+    font-family: var(--sa-font-body);
+    color: var(--sa-stone);
+    padding: 48px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  .brand-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 0.5px solid rgba(35,35,35,0.2);
+    margin-bottom: 48px;
+  }
+  .brand-wordmark { }
+  .brand-name {
+    font-family: var(--sa-font-serif);
+    font-size: 32px;
+    letter-spacing: 0.06em;
+    color: var(--sa-stone);
+    line-height: 1;
+  }
+  .brand-sub {
+    font-family: var(--sa-font-body);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--sa-cedar);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .brand-tag {
+    font-family: var(--sa-font-body);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(35,35,35,0.4);
+    text-align: right;
+  }
+
+  /* ── Section ── */
+  .section { margin-bottom: 48px; }
+  .section-label {
+    font-family: var(--sa-font-serif);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(35,35,35,0.45);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid rgba(35,35,35,0.12);
+  }
+
+  /* ── Swatches ── */
+  .swatch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .swatch { border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .swatch-color { height: 72px; }
+  .swatch-body { padding: 10px 12px; background: #fff; }
+  .swatch-name { font-size: 11px; font-weight: 600; color: var(--sa-stone); display: block; margin-bottom: 2px; }
+  .swatch-hex { font-size: 10px; font-family: monospace; color: #888; display: block; margin-bottom: 5px; }
+  .swatch-use { font-size: 9px; color: #aaa; line-height: 1.5; display: block; }
+
+  /* ── Color Ratio Bar ── */
+  .ratio-wrap { margin-top: 20px; }
+  .ratio-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(35,35,35,0.4); margin-bottom: 10px; }
+  .ratio-bar { display: flex; height: 48px; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .ratio-seg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 500; font-family: var(--sa-font-body);
+    letter-spacing: 0.05em;
+  }
+  .ratio-legend { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+  .ratio-item { display: flex; align-items: center; gap: 6px; }
+  .ratio-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .ratio-item-label { font-size: 10px; color: rgba(35,35,35,0.5); }
+
+  /* ── Typography ── */
+  .type-samples { display: flex; flex-direction: column; gap: 4px; }
+  .type-row {
+    display: flex; align-items: baseline; gap: 20px;
+    padding: 16px 20px; background: rgba(255,255,255,0.5);
+    border-radius: 6px; border: 0.5px solid rgba(35,35,35,0.08);
+  }
+  .type-meta { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(35,35,35,0.35); min-width: 110px; flex-shrink: 0; }
+  .t-cinzel { font-family: var(--sa-font-serif); font-size: 24px; letter-spacing: 0.04em; color: var(--sa-stone); }
+  .t-cg { font-family: var(--sa-font-editorial); font-size: 26px; color: var(--sa-stone); }
+  .t-cg-i { font-family: var(--sa-font-editorial); font-size: 22px; font-style: italic; color: var(--sa-cedar); }
+  .t-mont { font-family: var(--sa-font-body); font-size: 13px; letter-spacing: 0.03em; color: var(--sa-stone); }
+  .t-mont-caps { font-family: var(--sa-font-body); font-size: 9px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(35,35,35,0.5); }
+
+  /* ── Logo Variants ── */
+  .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .logo-card {
+    border-radius: 8px; padding: 28px 20px; text-align: center;
+    border: 0.5px solid rgba(35,35,35,0.1);
+  }
+  .logo-card-name { font-family: var(--sa-font-serif); font-size: 11px; letter-spacing: 0.08em; margin-bottom: 3px; }
+  .logo-card-sub { font-family: var(--sa-font-body); font-size: 7.5px; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 3px; }
+  .logo-card-divider { width: 24px; height: 0.5px; margin: 8px auto; }
+  .logo-card-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 16px; opacity: 0.4; }
+
+  /* ── CSS Variables / Copy Blocks ── */
+  .code-block {
+    background: var(--sa-stone);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .code-block pre {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #d4c9b8;
+  }
+  .code-comment { color: #6a5f52; }
+  .code-prop { color: #B08B57; }
+  .code-val { color: #c8d5a0; }
+
+  .copy-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--sa-font-body); font-size: 9px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 8px 16px; border-radius: 4px; cursor: pointer;
+    background: transparent; border: 0.5px solid rgba(35,35,35,0.25);
+    color: rgba(35,35,35,0.5); transition: all 0.2s;
+  }
+  .copy-btn:hover { background: rgba(35,35,35,0.06); color: var(--sa-stone); }
+
+  /* ── Prompt Box ── */
+  .prompt-block {
+    background: rgba(255,255,255,0.6);
+    border-left: 2px solid var(--sa-gold);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 20px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: rgba(35,35,35,0.7);
+    margin-bottom: 16px;
+  }
+  .prompt-block strong { color: var(--sa-stone); font-weight: 600; }
+
+  /* ── Voice Tags ── */
+  .voice-grid { display: flex; flex-direction: column; gap: 8px; }
+  .voice-row { display: flex; gap: 10px; align-items: center; }
+  .voice-tag { font-size: 10px; padding: 5px 12px; border-radius: 4px; font-family: var(--sa-font-body); letter-spacing: 0.04em; }
+  .v-say { background: rgba(47,64,53,0.1); color: #2F4035; }
+  .v-never { background: rgba(180,50,40,0.08); color: #993222; }
+  .voice-arr { color: rgba(35,35,35,0.2); font-size: 12px; }
+
+  /* ── Material Refs ── */
+  .material-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .material-pill {
+    font-size: 10px; font-family: var(--sa-font-body);
+    letter-spacing: 0.06em; padding: 5px 12px;
+    border-radius: 4px; border: 0.5px solid rgba(35,35,35,0.15);
+    color: rgba(35,35,35,0.55); background: rgba(255,255,255,0.5);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 48px; padding-top: 20px;
+    border-top: 0.5px solid rgba(35,35,35,0.12);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-legal { font-size: 9px; letter-spacing: 0.08em; color: rgba(35,35,35,0.3); }
+</style>
+</head>
+<body>
+
+<div class="brand-header">
+  <div class="brand-wordmark">
+    <div class="brand-name">SOLOMON & ACRE</div>
+    <div class="brand-sub">Estate Design Build Studio</div>
+  </div>
+  <div class="brand-tag">Design System Reference<br>Brand Asset Document</div>
+</div>
+
+<!-- COLORS -->
+<div class="section">
+  <div class="section-label">Core Color Palette</div>
+  <div class="swatch-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#232323;"></div>
+      <div class="swatch-body">
+        <span class="swatch-name">Temple Stone</span>
+        <span class="swatch-hex">#232323</span>
+        <span class="swatch-use">Logo · Typography · Backgrounds · Linework</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#8A5A34;"></div>
+      <div class="swatch-body">
+        <span class="swatch-name">Cedar Ember</span>
+        <span class="swatch-hex">#8A5A34</span>
+        <span class="swatch-use">Hover accents · Highlights · Print details</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F1ECE3; outline: 0.5px solid #ddd;"></div>
+      <div class="swatch-body">
+        <span class="swatch-name">Limestone Ivory</span>
+        <span class="swatch-hex">#F1ECE3</span>
+        <span class="swatch-use">Backgrounds · Negative space · Decks</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#B08B57;"></div>
+      <div class="swatch-body">
+        <span class="swatch-name">Brushed Gold</span>
+        <span class="swatch-hex">#B08B57</span>
+        <span class="swatch-use">Foil stamping · Monogram · Premium print</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#2F4035;"></div>
+      <div class="swatch-body">
+        <span class="swatch-name">Forest Estate</span>
+        <span class="swatch-hex">#2F4035</span>
+        <span class="swatch-use">Secondary BG · Landscape · Seasonal</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ratio-wrap">
+    <div class="ratio-label">Website / UI Distribution Ratio</div>
+    <div class="ratio-bar">
+      <div class="ratio-seg" style="width:55%; background:#F1ECE3; color:rgba(35,35,35,0.4);">55%</div>
+      <div class="ratio-seg" style="width:25%; background:#232323; color:rgba(255,255,255,0.4);">25%</div>
+      <div class="ratio-seg" style="width:10%; background:#2F4035; color:rgba(255,255,255,0.4);">10%</div>
+      <div class="ratio-seg" style="width:7%; background:#8A5A34; color:rgba(255,255,255,0.3);">7%</div>
+      <div class="ratio-seg" style="width:3%; background:#B08B57;"></div>
+    </div>
+    <div class="ratio-legend">
+      <div class="ratio-item"><div class="ratio-dot" style="background:#F1ECE3; border:0.5px solid #ccc;"></div><span class="ratio-item-label">Limestone Ivory — 55%</span></div>
+      <div class="ratio-item"><div class="ratio-dot" style="background:#232323;"></div><span class="ratio-item-label">Temple Stone — 25%</span></div>
+      <div class="ratio-item"><div class="ratio-dot" style="background:#2F4035;"></div><span class="ratio-item-label">Forest Estate — 10%</span></div>
+      <div class="ratio-item"><div class="ratio-dot" style="background:#8A5A34;"></div><span class="ratio-item-label">Cedar Ember — 7%</span></div>
+      <div class="ratio-item"><div class="ratio-dot" style="background:#B08B57;"></div><span class="ratio-item-label">Brushed Gold — 3%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div class="section">
+  <div class="section-label">Typography System</div>
+  <div class="type-samples">
+    <div class="type-row">
+      <span class="type-meta">Cinzel · Display</span>
+      <span class="t-cinzel">SOLOMON & ACRE</span>
+    </div>
+    <div class="type-row">
+      <span class="type-meta">Cormorant · Serif</span>
+      <span class="t-cg">Estate Design Build</span>
+    </div>
+    <div class="type-row">
+      <span class="type-meta">Cormorant · Italic</span>
+      <span class="t-cg-i">"An acre of land isn't just property — it is a blank canvas for a timeless legacy."</span>
+    </div>
+    <div class="type-row">
+      <span class="type-meta">Montserrat · Body</span>
+      <span class="t-mont">Design-first framework. Millimeter-accurate 3D digital twin of your future backyard.</span>
+    </div>
+    <div class="type-row">
+      <span class="type-meta">Montserrat · Label</span>
+      <span class="t-mont-caps">Wellesley · Weston · Newton, MA</span>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO VARIANTS -->
+<div class="section">
+  <div class="section-label">Logo Color System</div>
+  <div class="logo-grid">
+    <div class="logo-card" style="background:#F1ECE3;">
+      <div style="font-family:'Cinzel',serif; font-size:36px; color:#232323; letter-spacing:0.02em; line-height:1;">S&A</div>
+      <div class="logo-card-divider" style="background:#232323; margin:10px auto;"></div>
+      <div class="logo-card-name" style="color:#232323;">SOLOMON & ACRE</div>
+      <div class="logo-card-sub" style="color:rgba(35,35,35,0.5);">— Estate Design Build —</div>
+      <div class="logo-card-label" style="color:#232323;">01 · Primary Estate Identity<br>Temple Stone on Limestone</div>
+    </div>
+    <div class="logo-card" style="background:#111111;">
+      <div style="font-family:'Cinzel',serif; font-size:36px; color:#B08B57; letter-spacing:0.02em; line-height:1;">S&A</div>
+      <div class="logo-card-divider" style="background:#B08B57; margin:10px auto;"></div>
+      <div class="logo-card-name" style="color:#B08B57;">SOLOMON & ACRE</div>
+      <div class="logo-card-sub" style="color:rgba(176,139,87,0.55);">— Estate Design Build —</div>
+      <div class="logo-card-label" style="color:#555;">02 · Heritage Black Edition<br>Brushed Gold on Matte Black</div>
+    </div>
+    <div class="logo-card" style="background:#F1ECE3;">
+      <div style="font-family:'Cinzel',serif; font-size:36px; color:#2F4035; letter-spacing:0.02em; line-height:1;">S&A</div>
+      <div class="logo-card-divider" style="background:#2F4035; margin:10px auto;"></div>
+      <div class="logo-card-name" style="color:#2F4035;">SOLOMON & ACRE</div>
+      <div class="logo-card-sub" style="color:rgba(47,64,53,0.5);">— Estate Design Build —</div>
+      <div class="logo-card-label" style="color:#2F4035;">03 · Forest Estate Variant<br>Evergreen on Limestone</div>
+    </div>
+  </div>
+</div>
+
+<!-- CSS VARIABLES -->
+<div class="section">
+  <div class="section-label">CSS Variables — Copy &amp; Paste</div>
+  <div class="code-block">
+    <pre><span class="code-comment">/* Solomon & Acre — Brand CSS Variables */</span>
+<span class="code-prop">:root</span> {
+  <span class="code-prop">--sa-stone</span>:          <span class="code-val">#232323</span>;   <span class="code-comment">/* Temple Stone — primary */</span>
+  <span class="code-prop">--sa-cedar</span>:          <span class="code-val">#8A5A34</span>;   <span class="code-comment">/* Cedar Ember — accent */</span>
+  <span class="code-prop">--sa-ivory</span>:          <span class="code-val">#F1ECE3</span>;   <span class="code-comment">/* Limestone Ivory — background */</span>
+  <span class="code-prop">--sa-gold</span>:           <span class="code-val">#B08B57</span>;   <span class="code-comment">/* Brushed Gold — prestige */</span>
+  <span class="code-prop">--sa-forest</span>:         <span class="code-val">#2F4035</span>;   <span class="code-comment">/* Forest Estate — landscape */</span>
+  <span class="code-prop">--sa-font-display</span>:   <span class="code-val">'Cinzel', serif</span>;
+  <span class="code-prop">--sa-font-editorial</span>: <span class="code-val">'Cormorant Garamond', serif</span>;
+  <span class="code-prop">--sa-font-body</span>:      <span class="code-val">'Montserrat', sans-serif</span>;
+}</pre>
+  </div>
+  <button class="copy-btn" onclick="
+    const css = ':root {\n  --sa-stone: #232323;\n  --sa-cedar: #8A5A34;\n  --sa-ivory: #F1ECE3;\n  --sa-gold: #B08B57;\n  --sa-forest: #2F4035;\n  --sa-font-display: Cinzel, serif;\n  --sa-font-editorial: \"Cormorant Garamond\", serif;\n  --sa-font-body: Montserrat, sans-serif;\n}';
+    navigator.clipboard.writeText(css).then(() => { this.textContent = 'Copied ✓'; setTimeout(() => this.textContent = 'Copy CSS Variables', 2000); });
+  ">Copy CSS Variables</button>
+</div>
+
+<!-- CLAUDE DESIGN PROMPT -->
+<div class="section">
+  <div class="section-label">Claude Design Interface — System Prompt</div>
+  <div class="prompt-block">
+    <strong>Brand:</strong> Solomon & Acre — Estate Design Build Studio.<br><br>
+    <strong>Colors:</strong> Temple Stone #232323 · Cedar Ember #8A5A34 · Limestone Ivory #F1ECE3 · Brushed Gold #B08B57 · Forest Estate #2F4035.<br><br>
+    <strong>Typography:</strong> Cinzel for display headings · Cormorant Garamond for editorial/body · Montserrat for UI labels and body copy.<br><br>
+    <strong>Tone &amp; Aesthetic:</strong> Old-money luxury. Architectural permanence. Restrained, cinematic, heirloom-quality. Never trendy, bright, contractor-generic, or startup-minimal. References: luxury European architecture studios, Aman Resorts, estate atelier firms, editorial architecture magazines.<br><br>
+    <strong>Color Ratio:</strong> 55% Limestone Ivory · 25% Temple Stone · 10% Forest Estate · 7% Cedar Ember · 3% Brushed Gold.
+  </div>
+  <button class="copy-btn" onclick="
+    const p = 'Brand: Solomon & Acre — Estate Design Build Studio.\n\nColors: Temple Stone #232323 · Cedar Ember #8A5A34 · Limestone Ivory #F1ECE3 · Brushed Gold #B08B57 · Forest Estate #2F4035.\n\nTypography: Cinzel for display headings · Cormorant Garamond for editorial/body · Montserrat for UI labels and body copy.\n\nTone & Aesthetic: Old-money luxury. Architectural permanence. Restrained, cinematic, heirloom-quality. Never trendy, bright, contractor-generic, or startup-minimal. References: luxury European architecture studios, Aman Resorts, estate atelier firms, editorial architecture magazines.\n\nColor Ratio: 55% Limestone Ivory · 25% Temple Stone · 10% Forest Estate · 7% Cedar Ember · 3% Brushed Gold.';
+    navigator.clipboard.writeText(p).then(() => { this.textContent = 'Copied ✓'; setTimeout(() => this.textContent = 'Copy Claude Prompt', 2000); });
+  ">Copy Claude Prompt</button>
+</div>
+
+<!-- BRAND VOICE -->
+<div class="section">
+  <div class="section-label">Brand Voice — Quick Reference</div>
+  <div class="voice-grid">
+    <div class="voice-row">
+      <span class="voice-tag v-say">✓ Estate design-build studio</span>
+      <span class="voice-arr">→</span>
+      <span class="voice-tag v-never">✕ Contractor / landscaper</span>
+    </div>
+    <div class="voice-row">
+      <span class="voice-tag v-say">✓ Design-first framework</span>
+      <span class="voice-arr">→</span>
+      <span class="voice-tag v-never">✕ Free estimate / quick quote</span>
+    </div>
+    <div class="voice-row">
+      <span class="voice-tag v-say">✓ Paid Design Agreement</span>
+      <span class="voice-arr">→</span>
+      <span class="voice-tag v-never">✕ Just a drawing fee</span>
+    </div>
+    <div class="voice-row">
+      <span class="voice-tag v-say">✓ Production cost matrix</span>
+      <span class="voice-arr">→</span>
+      <span class="voice-tag v-never">✕ Ballpark / rough number</span>
+    </div>
+    <div class="voice-row">
+      <span class="voice-tag v-say">✓ Legacy canvas</span>
+      <span class="voice-arr">→</span>
+      <span class="voice-tag v-never">✕ Backyard project</span>
+    </div>
+    <div class="voice-row">
+      <span class="voice-tag v-say">✓ Generational permanence</span>
+      <span class="voice-arr">→</span>
+      <span class="voice-tag v-never">✕ Nice outdoor space</span>
+    </div>
+  </div>
+</div>
+
+<!-- MATERIAL REFS -->
+<div class="section">
+  <div class="section-label">Material &amp; Texture References</div>
+  <div class="material-pills">
+    <span class="material-pill">Matte Blackened Steel</span>
+    <span class="material-pill">Flamed Basalt</span>
+    <span class="material-pill">Honed Limestone</span>
+    <span class="material-pill">Smoked Oak</span>
+    <span class="material-pill">Aged Cedar</span>
+    <span class="material-pill">Warm Brass</span>
+    <span class="material-pill">Roman Plaster</span>
+    <span class="material-pill">Travertine</span>
+    <span class="material-pill">Dark Bronze</span>
+    <span class="material-pill">TimberTech Composite</span>
+    <span class="material-pill">Unilock Stone</span>
+    <span class="material-pill">Lebanese Cedar</span>
+  </div>
+</div>
+
+<div class="footer">
+  <span class="footer-legal">Solomon & Acre is a registered trade name of Jerry & Co. Home Improvements, MA HIC #[Your Number]</span>
+  <span class="footer-legal">Brand Design System · Internal Reference</span>
+</div>
+
+</body>
+</html>
